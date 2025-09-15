@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es" class="notranslate" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3c8527" />
+  <title>Libro de Aventuras — Estilo Minecraft</title>
+  <meta name="description" content="Libro estilo Minecraft con 10 páginas antes de la gran pregunta" />
+
+  <style>
+    /* ====== Fuente Mojangles (coloca los archivos en /fonts) ====== */
+    @font-face {
+      font-family: 'Mojangles';
+      src: url('fonts/Mojangles.woff2') format('woff2'),
+           url('fonts/Mojangles.woff') format('woff'),
+           url('fonts/Mojangles.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    /* ====== Variables y estilos compartidos estilo Minecraft ====== */
+    :root{
+      --mc-font: 'Mojangles', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+      --grass: #55a630;
+      --grass-dark:#3c8527;
+      --dirt:#6f4f28;
+      --sky:#7ec9ff;
+      --ui:#2b2b2b;
+      --ui-light:#3a3a3a;
+      --accent:#00ffaa;
+      --heart:#ff4d6d;
+      --gold:#ffd166;
+      --shadow: 0 8px 0 #1a1a1a, 0 12px 24px rgba(0,0,0,.35);
+      --pixel: crisp-edges;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--mc-font); letter-spacing:.5px; color:#fff; background: var(--sky);
+      image-rendering: pixelated; image-rendering: var(--pixel);
+      overflow-x:hidden;
+    }
+
+    /* Cielo y suelo pixelados */
+    .sky{ position:fixed; inset:0; z-index:-3;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.35) 0 3px, transparent 4px) 0 0/120px 120px,
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,.25) 0 3px, transparent 4px) 0 0/160px 160px,
+        linear-gradient(#85d3ff, #7ec9ff 40%, #6cc0ff 60%, #67b8ff);
+      filter:saturate(1.1);
+    }
+    .ground{ position:fixed; left:0; right:0; bottom:0; height:200px; z-index:-2;
+      background:
+        linear-gradient(#4caf2f, #3c8f26) 0 0/100% 40px no-repeat,
+        repeating-linear-gradient(0deg, var(--dirt) 0 14px, #5b3f20 14px 28px);
+      border-top:8px solid #2e6e1d;
+      box-shadow: 0 -10px 0 #2a641a inset, 0 -20px 0 #245617 inset;
+    }
+    .grass-blocks{ position:fixed; bottom:200px; left:0; right:0; height:64px; z-index:-1; pointer-events:none; }
+    .grass-blocks::before,
+    .grass-blocks::after{
+      content:""; position:absolute; left:-10vw; right:-10vw; height:64px; bottom:0;
+      background: repeating-linear-gradient(90deg, var(--grass) 0 32px, var(--grass-dark) 32px 64px);
+      mask: linear-gradient(90deg, rgba(0,0,0,0) 0 5%, rgba(0,0,0,1) 15% 85%, rgba(0,0,0,0) 95% 100%);
+    }
+
+    /* Corazones flotantes */
+    .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .heart{ position:absolute; width:16px; height:16px; background: var(--heart); transform: rotate(45deg);
+      box-shadow: 4px 4px 0 #000; animation: floatUp 8s linear infinite; image-rendering: pixelated;
+    }
+    .heart::before, .heart::after{
+      content:""; position:absolute; width:16px; height:16px; background: var(--heart); border-radius:50%; }
+    .heart::before{ left:-8px; top:0; }
+    .heart::after{ top:-8px; left:0; }
+    @keyframes floatUp{ from{ transform: translateY(20vh) rotate(45deg) scale(1)} to{ transform: translateY(-120vh) rotate(45deg) scale(1.3)} }
+
+    /* Botones estilo Minecraft */
+    .btn{ display:inline-block; padding: 14px 26px; margin: 10px; cursor:pointer; user-select:none;
+      font-size: clamp(16px, 3.5vw, 24px); text-decoration:none; color:#111; font-weight:700;
+      background: linear-gradient(#9be15d, #5ee25e);
+      border: 6px solid #000; outline:4px solid #5e5e5e; box-shadow: var(--shadow);
+      border-radius: 8px; transition: transform .1s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active{ transform: translateY(2px); }
+    .btn--accent{ background: linear-gradient(#ffd166, #ffb703); }
+
+    /* ====== COVER (Portada del libro) ====== */
+    .cover{ min-height:100svh; display:grid; place-items:center; padding: 40px 16px; text-align:center; }
+    .cover-card{
+      width:min(780px, 92vw); background:#4a2c17; border: 10px solid #000; outline: 6px solid #7a4a25;
+      border-radius: 16px; box-shadow: var(--shadow); padding: 18px; position:relative;
+    }
+    .cover-card::before{ content:""; position:absolute; inset:-8px; border:4px dashed #000; border-radius: 12px; pointer-events:none; }
+    .cover-page{
+      background: #fef7e6; color:#222; border: 6px solid #000; outline: 4px solid #d2c3a7; border-radius: 8px;
+      padding: clamp(18px, 4vw, 28px); text-align:center;
+    }
+    .cover-title{ font-size: clamp(28px, 6vw, 56px); margin:0 0 8px; text-transform:uppercase; text-shadow: 4px 4px 0 #000; color:#2a2a2a }
+    .cover-sub{ font-size: clamp(14px, 3vw, 22px); color:#333; margin:0 0 12px }
+    .badge-row{ display:flex; gap:10px; justify-content:center; margin: 12px 0 18px }
+    .badge{ width:48px; height:48px; border:6px solid #000; border-radius:10px; box-shadow: inset 0 0 0 4px #6b5600; background: conic-gradient(#ffd166, #ffe08a) }
+
+    /* ====== LIBRO (páginas internas) ====== */
+    .book-wrap{ display:none; min-height:100svh; align-items:center; justify-content:center; padding: 24px 12px 120px; }
+    .book{
+      background: #4a2c17; border: 10px solid #000; outline: 6px solid #7a4a25; border-radius: 16px; box-shadow: var(--shadow);
+      width:min(980px, 94vw);
+      padding: 18px; position:relative;
+    }
+    .book::before{ content:""; position:absolute; inset:-8px; border:4px dashed #000; border-radius: 12px; pointer-events:none; }
+    .page{ background: #fef7e6; color:#222; border: 6px solid #000; outline: 4px solid #d2c3a7; border-radius: 10px;
+      padding: clamp(16px, 3vw, 24px); min-height: 58vh; overflow:auto; line-height:1.5; }
+    .page h3{ margin:0 0 8px; font-size: 22px; text-transform:uppercase; color:#111 }
+    .page p{ margin:0 0 10px; font-size: 18px; }
+
+    .image-frame{
+      display:block; width:100%; height:180px; margin:10px 0 4px; background:
+        linear-gradient(#9aa9a9, #777) content-box, repeating-linear-gradient(45deg,#b9c2c2 0 12px,#aeb8b8 12px 24px) border-box;
+      border: 10px solid transparent; border-image: repeating-linear-gradient(45deg,#000 0 6px,#5e5e5e 6px 12px,#000 12px 18px) 12;
+      box-shadow: inset 0 0 0 6px #000, 6px 6px 0 #000; border-radius:10px; position:relative;
+    }
+    .image-frame::after{ content:'(Pon tu imagen aquí)'; color:#222; position:absolute; inset:auto 0 6px 0; text-align:center; font-size:14px; opacity:.8 }
+
+    .controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-top:12px }
+    .status{ font-size:16px; color:#222; background:#fef7e6; border: 4px solid #000; outline:3px solid #b9ab8b; border-radius:8px; padding:6px 10px; box-shadow: var(--shadow); }
+
+    .toast{ position: fixed; left: 24px; bottom: 24px; display:flex; gap:10px; align-items:center;
+      padding: 12px 16px; background: #000; border:4px solid #5e5e5e; color:#fff; box-shadow: var(--shadow);
+      transform: translateY(200%); transition: transform .5s ease; border-radius: 8px; z-index: 10; }
+    .toast.show{ transform: translateY(0); }
+    .toast .badge{ width: 36px; height: 36px; background: conic-gradient(from 0deg, #ffd166, #ffe08a); border:4px solid #000; border-radius:6px; box-shadow: inset 0 0 0 4px #6b5600; }
+    .toast .text{ font-size: 14px; line-height:1.2; }
+    .toast .text b{ color: var(--gold); }
+
+    footer{ text-align:center; color:#e5e5e5; opacity:.9; margin: 18px 0 8px; font-size: 14px; }
+
+    @media (max-width: 520px){ .page{ min-height: 56vh } }
+  </style>
+</head>
+<body>
+  <!-- Fondo estilo Minecraft -->
+  <div class="sky" aria-hidden="true"></div>
+  <div class="grass-blocks" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <!-- Portada del libro -->
+  <section class="cover" id="cover">
+    <div class="cover-card">
+      <div class="cover-page">
+        <div class="badge-row" aria-hidden="true">
+          <div class="badge"></div><div class="badge"></div><div class="badge"></div>
+        </div>
+        <h1 class="cover-title">Librito</h1>
+        <p class="cover-sub">amor...</p>
+        <p class="cover-sub" style="opacity:.9"></p>
+        <button class="btn btn--accent" id="startBtn" aria-label="Abrir libro">Abrir libro 📖</button>
+      </div>
+    </div>
+    <footer></footer>
+  </section>
+
+  <!-- Libro / páginas internas -->
+  <section class="book-wrap" id="bookWrap" aria-label="Libro Minecraft de 10 páginas">
+    <div class="book">
+      <div class="page" id="pageContent" aria-live="polite"></div>
+      <div class="controls">
+        <button class="btn" id="prevBtn">⟵ Anterior</button>
+        <span class="status" id="status">Página 1 de 10</span>
+        <button class="btn" id="nextBtn">Siguiente ⟶</button>
+      </div>
+    </div>
+    <footer>Hecho con ❤ por Notfue9268.</footer>
+  </section>
+
+  <!-- Toast de logro (opcional al ir a la pregunta) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="badge" aria-hidden="true"></div>
+    <div class="text">¡Logro obtenido! <b>“Leyó el libro completo”</b></div>
+  </div>
+
+  <script>
+    // ====== Corazones flotando de fondo ======
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.bottom = '-10vh';
+      h.style.animationDuration = (6 + Math.random()*6) + 's';
+      const s = .6 + Math.random()*1.2; h.style.transform = `rotate(45deg) scale(${s})`;
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 12000);
+    }
+    setInterval(spawnHeart, 600);
+
+    // ====== Portada -> Libro ======
+    const cover = document.getElementById('cover');
+    const bookWrap = document.getElementById('bookWrap');
+    document.getElementById('startBtn').addEventListener('click', () => {
+      cover.style.display = 'none';
+      bookWrap.style.display = 'flex';
+    });
+
+    // ====== Contenido de las 10 páginas (déjalas en blanco y escribe tú) ======
+   const pages = [
+  `<h3>Página 1</h3>
+   <p>Mi amorchito, casi un año de habernos conocido, de habernos visto por primera vez,
+     y en serio, desde ese día, mi vida no ha sido la misma. tantos momentos juntos que hemos pasado,
+     tantas veces que nos hemos enojado, tantas veces que hemos reído y sí, aquí seguimos, después de casi un año. a lo largo de todo este tiempo
+     que hemos estado conociendo cada parte de el otro, me he dado cuenta de la maravillosa persona que conocí.</p>`,
+
+  `<h3>Página 2</h3>
+   <p>Un año se dice poco pero... wow, un año, un año pudiendo conocer cada parte de ti, pudiendo compartir mi vida contigo y haciendome tan 
+    pero tan feliz, palabras para agradecer me sobran, para agradecerte de lo tan increible que haz sido conmigo, de lo atenta, amorosa, e increible
+    que eres, de verdad gracias por hacerme ver que la vida no era tan mala como parecía y darle vida a mi vida, darle razón y darme a mi la 
+    oportunidad de poder compartir momentos contigo.`,
+
+  `<h3>Página 3</h3>
+   <p>todo este año conociendote me di cuenta de lo que es el amor, amar, amar a alguien, si, es algo nuevo para mi todo esto y todo
+    lo que lo conforma pero, estoy seguro que no puede haber escogido una mejor maeta para aprender un poco de lo que es esto.
+    obviamente queda muchisimo por descubrir sobre el amor, pero en serio que a la maeta que quiero para esto, es a ti.</p>`,
+
+  `<h3>Página 4</h3>
+   <p>un año... un año siendo realmente feliz, un año donde cada mañana sabia que iba a ser un gran dia por que podria hablar contigo,
+    sabia que tenia a alguien con quien contar, y no simplemente alguien, a la mejor que pude encontrar, sabia que cada mensaje que me llegaba
+    tuyo se iba a transformar en una sorsisa mia.</p>`,
+
+  `<h3>Página 5</h3>
+   <p>en serio te agradezco por todo este tiempo que haz pasado a mi lado,
+    yo sé que aguantarme no es facil y en serio gracias, gracias por tener tantisima paciencia conmigo,
+    se que soy un poco como autista, rarito, que no sabe ni que pedo con la vida y aun asi te quedaste,
+    de verdad gracias, gracias por cada enseñanza, por cada una de esas cosas que me haz enseñado la tengo y la 
+    llevare siempre en el corazón.</p>`,
+
+  `<h3>Página 6</h3>
+   <p>todo este tiempo he intentado amarte como más lo he intentado, el poder amarte me ha sido tan increble, 
+    tan fascinante, tan agradable y lo mejor que me ha podido pasar,
+    de verdad te digo que ha sido, es y será la mejor sensacion que he podido experimentar,
+    amarte es glorioso y de verdad lo mejor que me pudo haber pasado en la vida.</p>`,
+
+  `<h3>Página 7</h3>
+   <p>poder compartir mi vida contigo ha sido increible, poder contarte todo lo que me pasa, todo lo que 
+    estoy haciendo, poder escucharte a ti, poder escuchar tus problemas, poder ser parte de tu vida es una
+    experiencia tan bonita que se vuelve indescriptible, en serio gracias, gracias por darme esa oportunidad. la 
+    mejor oportunidad de mi vida que fue poder estar en tu vida.  </p>`,
+
+  `<h3>Página 8</h3>
+   <p>el tenerte en mi vida me ha traido siempre demasiadas cosas buenas, me ha hecho sentir lo que es amar. he podido 
+    sentir amor en serio, cada vez que recuerdo que te tengo en mi vida me siento el hombre con mas suerte del mundo, 
+    eres simplemente como un tesoro para mi, desde un inicio lo supe y si. te volviste lo mas importante que tengo en mi vida.
+    te volviste demasiado valiosa, tan unica para mi que en serio eres lo que mas amo y lo que más amaré siempre. siempre estaré 
+    agradecido con la vida, con el universo, con diosito, con quien haya sido responsable de haber cruzado nuestros caminos, 
+    volvio un dia normal en el mejor dia de mi vida, en el dia en el que pude conocer a una persona tan pero tan increible 
+    que se volvio lo unico que me importa en este mundo y que se convirtió en mi mundo. </p>`,
+
+  `<h3>Página 9</h3>
+   <p>ya casi un añito conociendote y siento que han sido dos dias, los mejores dos dias de mi vida, siento que el tiempo contigo
+    pierde el sentido, pierde su forma y contigo simplemente pasa volando. un año, un año en donde te he podido conocer y donde yo mismo
+    me he podido conocer más gracias a ti, un año en donde he sido el ser mas amado de este mundo, el mas amado por la niña mas increible, inteligente, maravillosa,
+    talentosa, responsable, linda, preciosa, hermosa que pueda existir, por una niña que me ha demostrado y me ha enseñado lo que es amar,
+    una niña tan impercionate en todos los aspectos, una niña tan única que no necesito el año completo para demostrarme lo que de verdad quiero, lo que de verdad me hace sentir
+    una niña que con solo mirarme me vuelvo tonto y me quedo enbobado en esos lindos ojitos que tiene, una niña a la cual le debo la vida entera, por todo lo que me ha enseñado, por 
+    tanto que he aprendido de ella, por tanto que me ha soportado y por tanto que me ha amado. </p>`,
+
+  `<h3>Página 10</h3>
+   <p>un año lleno de recuerdos tan lindos, un año repleto de amor, un año donde te he podido conocer cada dia un pokito más siempre, 
+    simplemente el mejor año de mi vida. te voy a ser sincero, antes de que llegaras a mi vida mi vida simplemente existia, yo simplente existia, 
+    siempre era lo mismo todos los dias, no tenia a alguien de motivo para sonreir, no tenia a alguien para poder abrazar cuando me sintiera mal, no tenia a nadie para poder
+    contarle mis problemas, no tenia a nadie con la cual pudiera ser yo mismo, no tenia a alguien con la que me sintiera comodo, no tenia a alguien que me dijera que todo va a estar bien,
+    no tenia a nadie con quien platicar tan profundamente, no tenia a nadie simplemente, siempre fui yo y poder tenerte a conmigo le dio otro sentido a mi vida, otra 
+    perspectiva, otro concepto a lo que tenia de vida y simplemente mejoraste todo, todo, todo en mi, te volviste lo que mas amo, te volviste los mas importante que tengo y lo que mas temo perder.
+    este tiempo que he pasado contigo me ha dejado claro una cosa, te amo, te amo en serio y amo poder compartir todo contigo,
+    y un año no me es suficiente y quiero preguntarte una cosita...</p>
+   <div style="text-align:center; margin-top:12px;">
+     <a class="btn btn--accent" id="toProposal" href="index.html">Ir a la gran pregunta ❤</a>
+   </div>`
+    ];
+
+    let current = 0;
+    const content = document.getElementById('pageContent');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const status = document.getElementById('status');
+    const toast = document.getElementById('toast');
+
+    function updatePage(){
+      content.innerHTML = pages[current];
+      prevBtn.style.display = current === 0 ? 'none':'inline-block';
+      nextBtn.style.display = current === pages.length-1 ? 'none':'inline-block';
+      status.textContent = `Página ${current+1} de ${pages.length}`;
+      // Mostrar logro al llegar a la última página
+      if(current === pages.length-1){
+        toast.classList.add('show');
+        setTimeout(()=> toast.classList.remove('show'), 4000);
+      }
+    }
+
+    prevBtn.onclick = ()=>{ if(current>0){ current--; updatePage(); } };
+    nextBtn.onclick = ()=>{ if(current<pages.length-1){ current++; updatePage(); } };
+
+    // Inicializar
+    updatePage();
+  </script>
+</body>
+</html>

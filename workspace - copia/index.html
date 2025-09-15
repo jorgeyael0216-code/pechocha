@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es" class="notranslate" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3c8527" />
+  <title>¿Quieres ser mi novia? — Estilo Minecraft</title>
+  <meta name="description" content="Página romántica estilo Minecraft para pedirle que sea tu novia." />
+
+  <!-- Fuente Mojangles: coloca los archivos en /fonts o cambia las rutas -->
+  <style>
+    @font-face {
+      font-family: 'Mojangles';
+      src: url('fonts/Mojangles.woff2') format('woff2'),
+           url('fonts/Mojangles.woff') format('woff'),
+           url('fonts/Mojangles.ttf') format('truetype');
+      font-display: swap;
+    }
+    :root{
+      --mc-font: 'Mojangles', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+      --grass: #55a630;
+      --grass-dark:#3c8527;
+      --dirt:#6f4f28;
+      --sky:#7ec9ff;
+      --ui:#2b2b2b;
+      --ui-light:#3a3a3a;
+      --accent:#00ffaa;
+      --heart:#ff4d6d;
+      --gold:#ffd166;
+      --shadow: 0 8px 0 #1a1a1a, 0 12px 24px rgba(0,0,0,.35);
+      --pixel: crisp-edges;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--mc-font); letter-spacing:.5px; color:#fff; background: var(--sky);
+      image-rendering: pixelated; image-rendering: var(--pixel);
+      overflow-x:hidden;
+    }
+    /* Cielo pixelado */
+    .sky{
+      position:fixed; inset:0; z-index:-3;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.35) 0 3px, transparent 4px) 0 0/120px 120px,
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,.25) 0 3px, transparent 4px) 0 0/160px 160px,
+        linear-gradient(#85d3ff, #7ec9ff 40%, #6cc0ff 60%, #67b8ff);
+      filter:saturate(1.1);
+    }
+    /* Suelo tipo pasto y tierra */
+    .ground{
+      position:fixed; left:0; right:0; bottom:0; height:200px; z-index:-2;
+      background:
+        linear-gradient(#4caf2f, #3c8f26) 0 0/100% 40px no-repeat,
+        repeating-linear-gradient(0deg, var(--dirt) 0 14px, #5b3f20 14px 28px);
+      border-top:8px solid #2e6e1d;
+      box-shadow: 0 -10px 0 #2a641a inset, 0 -20px 0 #245617 inset;
+    }
+    /* Bloques de pasto (decoración) */
+    .grass-blocks{ position:fixed; bottom:200px; left:0; right:0; height:64px; z-index:-1; pointer-events:none; }
+    .grass-blocks::before,
+    .grass-blocks::after{
+      content:""; position:absolute; left:-10vw; right:-10vw; height:64px; bottom:0;
+      background:
+        repeating-linear-gradient(90deg, var(--grass) 0 32px, var(--grass-dark) 32px 64px);
+      mask:
+        linear-gradient(90deg, rgba(0,0,0,0) 0 5%, rgba(0,0,0,1) 15% 85%, rgba(0,0,0,0) 95% 100%);
+    }
+
+    /* Contenedor principal tipo UI de Minecraft */
+    .container{
+      max-width: 960px; margin: 40px auto 120px; padding: 24px;
+      background: linear-gradient(#363636, #2e2e2e);
+      border: 8px solid #000; outline:4px solid #5e5e5e; box-shadow: var(--shadow);
+      border-radius: 16px; text-align:center;
+    }
+    .title{
+      font-size: clamp(28px, 6vw, 56px);
+      text-transform: uppercase; line-height:1.1; margin: 4px 0 12px;
+      text-shadow: 4px 4px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000;
+    }
+    .subtitle{ font-size: clamp(14px, 2.6vw, 22px); color:#dcdcdc; opacity:.95; margin-bottom: 22px; }
+
+    /* Botones pixelados */
+    .btn{
+      display:inline-block; padding: 14px 26px; margin: 10px; cursor:pointer; user-select:none;
+      font-size: clamp(16px, 3.5vw, 24px); text-decoration:none; color:#111; font-weight:700;
+      background: linear-gradient(#9be15d, #5ee25e);
+      border: 6px solid #000; outline:4px solid #5e5e5e; box-shadow: var(--shadow);
+      border-radius: 8px; transition: transform .1s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active{ transform: translateY(2px); }
+    .btn--accent{ background: linear-gradient(#ffd166, #ffb703); }
+    .btn--danger{ background: linear-gradient(#ff6b6b, #ff4d4d); }
+
+    /* Tarjetas */
+    .card{
+      background: #222; border:6px solid #000; outline:4px solid #5b5b5b; border-radius: 12px;
+      padding: 18px; margin: 14px; text-align:left; box-shadow: var(--shadow);
+    }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+
+    /* Corazones pixel flotando */
+    .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .heart{ position:absolute; width:16px; height:16px; background: var(--heart); transform: rotate(45deg);
+      box-shadow: 4px 4px 0 #000; animation: floatUp 8s linear infinite; image-rendering: pixelated;
+    }
+    .heart::before, .heart::after{
+      content:""; position:absolute; width:16px; height:16px; background: var(--heart);
+      border-radius:50%;
+    }
+    .heart::before{ left:-8px; top:0; }
+    .heart::after{ top:-8px; left:0; }
+    @keyframes floatUp{
+      from{ transform: translateY(20vh) rotate(45deg) scale(1) }
+      to{ transform: translateY(-120vh) rotate(45deg) scale(1.3) }
+    }
+
+    /* Logro (estilo tostada de Minecraft) */
+    .toast{
+      position: fixed; left: 24px; bottom: 24px; display:flex; gap:10px; align-items:center;
+      padding: 12px 16px; background: #000; border:4px solid #5e5e5e; color:#fff; box-shadow: var(--shadow);
+      transform: translateY(200%); transition: transform .5s ease; border-radius: 8px;
+      z-index: 10;
+    }
+    .toast.show{ transform: translateY(0); }
+    .toast .badge{
+      width: 36px; height: 36px; background: conic-gradient(from 0deg, #ffd166, #ffe08a);
+      border:4px solid #000; border-radius:6px; box-shadow: inset 0 0 0 4px #6b5600;
+    }
+    .toast .text{ font-size: 14px; line-height:1.2; }
+    .toast .text b{ color: var(--gold); }
+
+    /* Carta/Libro de encantamientos (modal) */
+    dialog{
+      border:none; padding:0; background:transparent; width:min(720px, 92vw);
+    }
+    .book{
+      background: #4a2c17; border: 10px solid #000; outline: 6px solid #7a4a25; border-radius: 14px; box-shadow: var(--shadow);
+      padding: 18px; position:relative;
+    }
+    .book::before{ content:""; position:absolute; inset:-8px; border:4px dashed #000; border-radius: 10px; pointer-events:none; }
+    .page{
+      background: #fef7e6; color:#222; border: 6px solid #000; outline: 4px solid #d2c3a7;
+      padding: 20px; border-radius: 8px; font-family: var(--mc-font); line-height:1.5;
+    }
+    .page h3{ margin: 0 0 10px; font-size: 22px; text-transform:uppercase }
+    .page p{ margin: 0 0 10px; font-size: 18px; }
+    .book .close{
+      position:absolute; top:-14px; right:-14px; background:#ff5757; color:#111;
+      border:6px solid #000; outline:4px solid #5e5e5e; border-radius:10px; font-weight:800; padding:8px 14px;
+      cursor:pointer; box-shadow: var(--shadow);
+    }
+
+    /* Pie de página */
+    footer{ text-align:center; color:#e5e5e5; opacity:.9; margin: 28px 0 8px; font-size: 14px; }
+    .tiny{ font-size:12px; opacity:.8 }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px){
+      .btn{ padding: 12px 18px }
+      .container{ margin:16px 8px 96px; padding:16px }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="grass-blocks" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="container" role="main">
+    <h1 class="title">¿Quieres ser mi novia? ❤</h1>
+    <p class="subtitle">¿Exploramos el mundo de la vida juntos?</p>
+
+    <div class="grid" aria-label="Detalles románticos estilo Minecraft">
+      <section class="card">
+        <h2 style="margin:0 0 8px; font-size:22px; color:#fff; text-transform:uppercase">Nuestro mundo juntos</h2>
+        <p style="margin:0 0 8px; color:#dcdcdc">Spawneé en tu corazón y ya no quiero morir nunca. </p>
+        <ul style="margin:10px 0 0 20px; color:#dcdcdc">
+          <li>¿Podemos ir a minar agarrados de la mano?⛏️</li>
+          <li>¿Podemos construir una y mil casitas juntos?🏠</li>
+
+          <li>Prometo volver el nether un lugar seguro si vas conmigo.🔥</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2 style="margin:0 0 8px; font-size:22px; color:#fff; text-transform:uppercase">Logros desbloqueables</h2>
+        <p style="margin:0 8px 8px; color:#dcdcdc">Completa estos <em>logros</em> conmigo:</p>
+        <p style="margin:0; color:#dcdcdc">🏆 <b>Corazón Encantado:</b> Amor con lealtad III</p>
+        <p style="margin:6px 0 0; color:#dcdcdc">🏆 <b>Construir nuestra vida juntos</b></p>
+        <p style="margin:6px 0 0; color:#dcdcdc">🏆 <b>Exploradores del End:</b> Juntos hasta el final del juego y más.</p>
+      </section>
+      <section class="card">
+        <h2 style="margin:0 0 8px; font-size:22px; color:#fff; text-transform:uppercase">Encantamiento de amor</h2>
+        <p style="margin:10; color:#dcdcdc" >Le puse a este libro <b>Toque de Seda</b> para mantener intactos todos nuestros momentos bonitos.♥️</p>
+        <button class="btn btn--accent" id="openBook" aria-haspopup="dialog" style="margin-top:30px" >Abrir libro</button>
+      </section>
+    </div>
+
+    <div style="margin-top:18px">
+      <button class="btn" id="yesBtn">Sí, acepto 💚</button>
+      <button class="btn btn--danger" id="noBtn" aria-label="No (botón travieso)">mmm… no</button>
+    </div>
+
+    <footer>
+      Hecho con <span aria-hidden="true">❤</span> por tu: Not tfue9268. <span class="tiny"></span>
+    </footer>
+  </main>
+
+  <!-- Toast de logro -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="badge" aria-hidden="true"></div>
+    <div class="text">¡Logro obtenido! <b>“¡Dijo que sí!”</b></div>
+  </div>
+
+  <!-- Libro (modal) -->
+  <dialog id="bookDialog">
+    <div class="book">
+      <button class="close" id="closeBook" aria-label="Cerrar">✕</button>
+      <div class="page">
+        <h3>Libro de encantamientos — <span style="color:rgba(223, 24, 193, 0.432);">Lo que siento por ti 🩷</span></h3>
+        <p>Hechizo: <b>tuiyo + III</b></p>
+        <p></p>
+        <ul>
+          <li>Lealtad III</li>
+          <li>Irrompibilidad III</li>
+          <li>Infinidad</li>
+          <li>Proteccion IV</li>
+        </ul>
+        <p>Efecto: <b>+999 de cariño</b>, <b>+999 de aventuras</b> y <b>respawnear</b> siempre en mis abrazos.</p>
+        <p>¿Aceptas formar parte de este encantamiento conmigo?</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Corazones flotando
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';S
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.bottom = '-10vh';
+      h.style.animationDuration = (6 + Math.random()*6) + 's';
+      const s = .6 + Math.random()*1.2; h.style.transform = `rotate(45deg) scale(${s})`;
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 12000);
+    }
+    setInterval(spawnHeart, 500);
+
+    // Botón NO escurridizo
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseenter',()=>{
+      const x = Math.random()*70 + 10; // 10-80 vw
+      const y = Math.random()*60 + 5;  // 5-65 vh
+      noBtn.style.position='fixed';
+      noBtn.style.left = x+'vw';
+      noBtn.style.top = y+'vh';
+    });
+
+    // Libro (modal)
+    const book = document.getElementById('bookDialog');
+    document.getElementById('openBook').onclick = ()=> book.showModal();
+    document.getElementById('closeBook').onclick = ()=> book.close();
+
+    // Sí: confeti de corazones + logro
+    const yesBtn = document.getElementById('yesBtn');
+    const toast = document.getElementById('toast');
+    yesBtn.addEventListener('click',()=>{
+      celebrate();
+      toast.classList.add('show');
+      setTimeout(()=> toast.classList.remove('show'), 4200);
+    });
+
+    function celebrate(){
+      for(let i=0;i<80;i++){
+        setTimeout(()=>{
+          const h = document.createElement('div');
+          h.className = 'heart';
+          h.style.left = (50 + (Math.random()*40-20)) + 'vw';
+          h.style.bottom = '10vh';
+          h.style.animationDuration = (4 + Math.random()*3) + 's';
+          h.style.filter = 'saturate(1.3)';
+          hearts.appendChild(h);
+          setTimeout(()=> h.remove(), 8000);
+        }, i*25);
+      }
+    }
+
+    // Prevenir arrastre molesto en móvil del botón NO
+    noBtn.addEventListener('touchstart', (e)=>{
+      e.preventDefault();
+      const x = Math.random()*70 + 10;
+      const y = Math.random()*60 + 5;
+      noBtn.style.position='fixed';
+      noBtn.style.left = x+'vw';
+      noBtn.style.top = y+'vh';
+    }, {passive:false});
+  </script>
+</body>
+</html>
